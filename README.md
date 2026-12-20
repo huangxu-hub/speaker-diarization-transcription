@@ -2,7 +2,7 @@
 
 ## 1. Objectif du projet
 
-Ce dépôt contient une version de démonstration de la chaîne de traitement développée pendant mon stage.
+Ce dépôt présente une version de démonstration de la chaîne de traitement développée pendant mon stage de M1 à l’Université de Tours, et des scripts historiques retrouvés lors de la préparation de mon portfolio.
 
 L'objectif est de transformer un fichier audio en une transcription annotée contenant :
 
@@ -12,6 +12,12 @@ L'objectif est de transformer un fichier audio en une transcription annotée con
 - une sortie lisible et exploitable pour une vérification humaine.
 
 Cette chaîne correspond à la première étape du projet : préparer un fichier annoté/enrichi qui pourra ensuite être utilisé par un outil de correction ou d'enrichissement.
+
+## Code de recherche retrouvé
+
+Le dossier [historical-research/](historical-research/) contient 18 scripts Python et un lanceur shell provenant des sauvegardes de juin 2026 et du paquet final V23 : diarisation, alignement, contrôles qualité, chevauchements, pauses, visualisation t-SNE et post-traitements. Le [README de récupération](historical-research/README.md) indique la provenance, les modifications de confidentialité et les limites. Il ne s'agit pas d'une copie intégrale du dépôt universitaire d'origine.
+
+Le code de démonstration à la racine reste distinct de ces scripts historiques. Le dépôt ne contient pas les entretiens internes ni les jetons d'accès. Le travail de correction/enrichissement LLM était une phase collaborative distincte et n'est pas présenté comme un développement individuel.
 
 ## 2. Fonctionnement général
 
@@ -30,7 +36,7 @@ fichier audio
 Cloner le dépôt :
 
 ```bash
-git clone <URL_DU_DEPOT>
+git clone https://github.com/huangxu-hub/speaker-diarization-transcription.git
 cd diarisation-transcription-xu-huang
 ```
 
