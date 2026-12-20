@@ -37,7 +37,7 @@ Cloner le dépôt :
 
 ```bash
 git clone https://github.com/huangxu-hub/speaker-diarization-transcription.git
-cd diarisation-transcription-xu-huang
+cd speaker-diarization-transcription
 ```
 
 Créer un environnement virtuel :
@@ -75,13 +75,9 @@ Il faut créer localement un fichier `config.json` ou un fichier `.env` contenan
 python run_pipeline.py --demo --output outputs/example_transcript.txt --json outputs/example_transcript.json
 ```
 
-### Mode avec un fichier audio local
+### Traitement audio réel
 
-```bash
-python run_pipeline.py --audio data/example.wav --output outputs/example_transcript.txt --json outputs/example_transcript.json
-```
-
-Le fichier audio doit être placé localement dans un dossier `data/`.
+Le lanceur de démonstration `run_pipeline.py` exécute uniquement le mode `--demo` avec des segments fictifs ; ses modules de diarisation et de transcription contiennent des points d'intégration pour les modèles réels. Les scripts historiques de traitement audio sont disponibles séparément dans [historical-research/](historical-research/). Ils ne sont pas un pipeline autonome entièrement reproductible sans les ressources et dépendances originales.
 
 Les fichiers audio réels et les données internes ne sont pas inclus dans le dépôt pour des raisons de confidentialité.
 
