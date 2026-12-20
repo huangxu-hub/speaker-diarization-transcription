@@ -17,7 +17,7 @@ Cette chaîne correspond à la première étape du projet : préparer un fichier
 
 Le dossier [historical-research/](historical-research/) contient 18 scripts Python et un lanceur shell provenant des sauvegardes de juin 2026 et du paquet final V23 : diarisation, alignement, contrôles qualité, chevauchements, pauses, visualisation t-SNE et post-traitements. Le [README de récupération](historical-research/README.md) indique la provenance, les modifications de confidentialité et les limites. Il ne s'agit pas d'une copie intégrale du dépôt universitaire d'origine.
 
-Le code de démonstration à la racine reste distinct de ces scripts historiques. Le dépôt ne contient pas les entretiens internes ni les jetons d'accès. Le travail de correction/enrichissement LLM était une phase collaborative distincte et n'est pas présenté comme un développement individuel.
+Le code de démonstration à la racine reste distinct de ces scripts historiques. Le dépôt ne contient pas les entretiens internes ni les jetons d'accès. Le travail de correction/enrichissement LLM était une phase collaborative distincte : le code original fourni par Zhihao Guo se trouve dans le dépôt [Phase 2 — LLM transcript post-correction](https://github.com/huangxu-hub/llm-transcript-postcorrection), avec une démonstration synthétique et des tests hors ligne. Cette phase n'est pas présentée comme un développement individuel.
 
 ## 2. Fonctionnement général
 
