@@ -1,0 +1,6 @@
+{
+  "huggingface_token": "YOUR_HUGGINGFACE_TOKEN_HERE",
+  "input_audio": "data/example.wav",
+  "output_file": "outputs/example_transcript.txt",
+  "language": "fr"
+}

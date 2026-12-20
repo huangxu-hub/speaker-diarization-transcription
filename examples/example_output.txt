@@ -1,0 +1,6 @@
+[00:00:00 - 00:00:05] SPEAKER_00: Bonjour, merci d'avoir accepté cet entretien.
+    Annotation: automatic_output_to_verify
+[00:00:05 - 00:00:10] SPEAKER_01: Oui, merci à vous.
+    Annotation: automatic_output_to_verify
+[00:00:10 - 00:00:14] SPEAKER_00: Nous allons maintenant parler du projet.
+    Annotation: automatic_output_to_verify

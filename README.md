@@ -1,0 +1,133 @@
+# Diarisation et transcription automatique - Xu Huang
+
+## 1. Objectif du projet
+
+Ce dépôt contient une version de démonstration de la chaîne de traitement développée pendant mon stage.
+
+L'objectif est de transformer un fichier audio en une transcription annotée contenant :
+
+- le texte transcrit automatiquement ;
+- les locuteurs détectés automatiquement ;
+- les horodatages ;
+- une sortie lisible et exploitable pour une vérification humaine.
+
+Cette chaîne correspond à la première étape du projet : préparer un fichier annoté/enrichi qui pourra ensuite être utilisé par un outil de correction ou d'enrichissement.
+
+## 2. Fonctionnement général
+
+La chaîne suit les étapes suivantes :
+
+```text
+fichier audio
+→ diarisation avec pyannote.audio
+→ transcription avec Whisper
+→ alignement entre les mots et les locuteurs
+→ export d'une transcription lisible
+```
+
+## 3. Installation
+
+Cloner le dépôt :
+
+```bash
+git clone <URL_DU_DEPOT>
+cd diarisation-transcription-xu-huang
+```
+
+Créer un environnement virtuel :
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Installer les dépendances :
+
+```bash
+pip install -r requirements.txt
+```
+
+## 4. Configuration
+
+Certaines méthodes peuvent nécessiter un token Hugging Face.
+
+Pour des raisons de sécurité, les tokens ne sont pas inclus dans ce dépôt.
+
+Un exemple de configuration est fourni dans :
+
+```text
+config.example.json
+```
+
+Il faut créer localement un fichier `config.json` ou un fichier `.env` contenant les informations nécessaires.
+
+## 5. Utilisation
+
+### Mode démonstration sans données privées
+
+```bash
+python run_pipeline.py --demo --output outputs/example_transcript.txt --json outputs/example_transcript.json
+```
+
+### Mode avec un fichier audio local
+
+```bash
+python run_pipeline.py --audio data/example.wav --output outputs/example_transcript.txt --json outputs/example_transcript.json
+```
+
+Le fichier audio doit être placé localement dans un dossier `data/`.
+
+Les fichiers audio réels et les données internes ne sont pas inclus dans le dépôt pour des raisons de confidentialité.
+
+## 6. Format de sortie
+
+La sortie lisible suit le format suivant :
+
+```text
+[00:00:01 - 00:00:05] SPEAKER_00: Bonjour...
+[00:00:06 - 00:00:10] SPEAKER_01: Oui, alors...
+```
+
+Chaque ligne contient :
+
+- un horodatage de début ;
+- un horodatage de fin ;
+- un label de locuteur ;
+- le texte transcrit.
+
+## 7. Contenu du dépôt
+
+```text
+src/
+    modules Python pour la diarisation, la transcription, l'alignement et l'export
+
+docs/
+    documentation sur la méthode, le format de sortie, les limites et les retours utilisateur
+
+examples/
+    exemples de sortie
+
+outputs/
+    dossier local pour les sorties générées
+```
+
+## 8. Limites
+
+Les résultats sont automatiques et peuvent contenir des erreurs, en particulier dans les cas suivants :
+
+- bruit de fond ;
+- chevauchements de parole ;
+- tours de parole très courts ;
+- voix proches ;
+- passages incertains ou mal transcrits.
+
+La validation humaine reste nécessaire.
+
+## 9. Perspectives
+
+Les perspectives principales sont :
+
+- annoter un petit corpus interne pour une évaluation plus précise ;
+- obtenir un retour utilisateur sur les données réelles ;
+- comparer la chaîne avec d'autres outils de diarisation ou de transcription ;
+- connecter cette sortie à un outil de correction ou d'enrichissement par LLM.
